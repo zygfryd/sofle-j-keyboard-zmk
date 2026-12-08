@@ -12,3 +12,8 @@ config ZMK_BEHAVIOR_NAV
     bool "Navigation sticky-modifier behavior"
     default y
     depends on (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+
+config ZMK_BEHAVIOR_PUNCTURE
+    bool "Puncture layer behavior"
+    default y
+    depends on (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)

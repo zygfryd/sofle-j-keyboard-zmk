@@ -1,0 +1,50 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/puncture.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &mo 1 &none
+                &kp B &kp C
+            >;
+        };
+
+        middle_layer {
+            bindings = <
+                &trans &tog 2
+                &trans &kp A
+            >;
+        };
+
+        top_layer {
+            bindings = <
+                &trans &trans
+                &punct &kp D
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        /* Hold layer 1, toggle layer 2 on */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(0,1,10)
+        ZMK_MOCK_RELEASE(0,1,10)
+        /* Tap (1,1) on layer 2 -> emits D (layer 2 stays active) */
+        ZMK_MOCK_PRESS(1,1,10)
+        ZMK_MOCK_RELEASE(1,1,10)
+        /* Tap (1,0) &punct -> deactivates layer 2, passes through &trans on layer 1 -> emits B from layer 0 */
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        /* Tap (1,1) again -> layer 2 is now off, emits A from layer 1 */
+        ZMK_MOCK_PRESS(1,1,10)
+        ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};

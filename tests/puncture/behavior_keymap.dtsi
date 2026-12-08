@@ -1,0 +1,31 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/puncture.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		default_layer {
+			bindings = <
+				&mo 1 &none
+				&none &none
+			>;
+		};
+
+		confining_layer {
+			bindings = <
+				&trans &tog 2
+				&none &kp A
+			>;
+		};
+
+		confined_layer {
+			bindings = <
+				&trans &trans
+				&none &punct
+			>;
+		};
+	};
+};
