@@ -1,0 +1,24 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/nav.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+	keymap {
+		compatible = "zmk,keymap";
+
+		default_layer {
+			bindings = <
+				&mo 1 &none
+				&none &none
+			>;
+		};
+
+		nav_layer {
+			bindings = <
+				&trans        &nav LCTL LS(TAB)
+				&nav LALT TAB &kp A
+			>;
+		};
+	};
+};

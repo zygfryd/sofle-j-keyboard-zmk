@@ -1,0 +1,50 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/nav.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &mo 1 &mo 2
+                &none &none
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+                &trans        &trans
+                &nav LALT TAB &nav LCTL TAB
+            >;
+        };
+
+        higher_layer {
+            bindings = <
+                &trans &trans
+                &trans &kp F1
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        /* Hold nav layer (1) and tap &nav LALT TAB (1,0) */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        /* Activate higher layer (2) via &trans (0,1) -> releases LALT because (0,1) is &trans on nav_layer */
+        ZMK_MOCK_PRESS(0,1,10)
+        /* Tap (1,0) which is &trans on layer 2 -> falls through to &nav LALT TAB on layer 1 */
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        /* Tap (1,1) which is &kp F1 on layer 2 (overriding &nav LCTL TAB on layer 1) -> must release LALT before F1! */
+        ZMK_MOCK_PRESS(1,1,10)
+        ZMK_MOCK_RELEASE(1,1,10)
+        ZMK_MOCK_RELEASE(0,1,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};

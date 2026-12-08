@@ -1,0 +1,39 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/nav.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &mo 1 &none
+                &none &none
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+                &trans          &nav LGUI PG_UP
+                &nav LALT TAB   &kp A
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        /* Hold nav layer, press nav key, release nav layer BEFORE nav key, then release nav key */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(0,1,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+        ZMK_MOCK_RELEASE(0,1,10)
+        /* Re-enter nav layer and verify fresh modifier press & clean release */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};

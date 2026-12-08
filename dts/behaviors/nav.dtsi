@@ -1,0 +1,9 @@
+/ {
+    behaviors {
+        nav: behavior_nav {
+            compatible = "zmk,behavior-nav";
+            display-name = "Navigation";
+            #binding-cells = <2>;
+        };
+    };
+};

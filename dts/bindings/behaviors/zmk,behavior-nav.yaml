@@ -1,0 +1,5 @@
+description: Navigation Behavior
+
+compatible: "zmk,behavior-nav"
+
+include: two_param.yaml

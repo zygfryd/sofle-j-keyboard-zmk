@@ -1,0 +1,37 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/nav.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+
+        default_layer {
+            bindings = <
+                &lt 1 SPACE &none
+                &none       &none
+            >;
+        };
+
+        nav_layer {
+            bindings = <
+                &trans        &nav LCTL LS(TAB)
+                &nav LALT TAB &kp A
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        /* Tap &lt 1 SPACE -> emits SPACE */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+        /* Hold &lt 1 SPACE past tapping-term (200ms) -> activates nav layer, uses &nav, releases cleanly */
+        ZMK_MOCK_PRESS(0,0,250)
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};
