@@ -1,0 +1,9 @@
+/ {
+    behaviors {
+        altgr: behavior_altgr {
+            compatible = "zmk,behavior-altgr";
+            display-name = "AltGr Morph";
+            #binding-cells = <2>;
+        };
+    };
+};

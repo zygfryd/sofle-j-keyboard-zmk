@@ -1,0 +1,5 @@
+description: AltGr Morph
+
+compatible: "zmk,behavior-altgr"
+
+include: two_param.yaml

@@ -1,0 +1,4 @@
+config ZMK_BEHAVIOR_ALTGR
+    bool "AltGr morph behavior"
+    default y
+    depends on (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)

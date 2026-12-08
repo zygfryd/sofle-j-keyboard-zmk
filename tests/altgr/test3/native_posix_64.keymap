@@ -1,0 +1,35 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <behaviors/altgr.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+    keymap {
+        compatible = "zmk,keymap";
+        default_layer {
+            bindings = <
+                &kp RALT   &kp LSHFT
+                &altgr A B &altgr BSPC DELETE
+            >;
+        };
+    };
+};
+
+&kscan {
+    events = <
+        /* State 1: Shift + &altgr (no AltGr) -> Shift + A (mods 0x02) */
+        ZMK_MOCK_PRESS(0,1,10)
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        /* State 2: Shift + AltGr + &altgr -> Shift + B (mods 0x02, RALT masked) */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(1,0,10)
+        ZMK_MOCK_RELEASE(1,0,10)
+        /* State 2: Shift + AltGr + &altgr BSPC DELETE -> Shift + DELETE (mods 0x02) */
+        ZMK_MOCK_PRESS(1,1,10)
+        ZMK_MOCK_RELEASE(1,1,10)
+        /* Release Shift then AltGr */
+        ZMK_MOCK_RELEASE(0,1,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};
