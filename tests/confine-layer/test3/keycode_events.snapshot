@@ -1,0 +1,8 @@
+layer_changed: layer 1 state 1
+layer_changed: layer 2 state 1
+layer_changed: layer 3 state 1
+layer_changed: layer 1 state 0
+deactivating confined layer 2
+layer_changed: layer 2 state 0
+deactivating confined layer 3
+layer_changed: layer 3 state 0

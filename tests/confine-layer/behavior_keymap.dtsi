@@ -1,0 +1,39 @@
+#include <dt-bindings/zmk/keys.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/kscan_mock.h>
+
+/ {
+	behaviors {
+		confine_1: behavior_confine_layer {
+			compatible = "zmk,behavior-confine-layer";
+			confined-layer = <2>;
+			confining-layer = <1>;
+			#binding-cells = <0>;
+		};
+	};
+
+	keymap {
+		compatible = "zmk,keymap";
+
+		default_layer {
+			bindings = <
+				&mo 1 &none
+				&none &none
+			>;
+		};
+
+		confining_layer {
+			bindings = <
+				&trans &tog 2
+				&none &none
+			>;
+		};
+
+		confined_layer {
+			bindings = <
+				&trans &trans
+				&none &none
+			>;
+		};
+	};
+};

@@ -1,0 +1,16 @@
+# Copyright (c) 2020 The ZMK Contributors
+# SPDX-License-Identifier: MIT
+
+description: Confine layer to another layer
+
+compatible: "zmk,behavior-confine-layer"
+
+include: zero_param.yaml
+
+properties:
+  confined-layer:
+    type: int
+    required: true
+  confining-layer:
+    type: int
+    required: true

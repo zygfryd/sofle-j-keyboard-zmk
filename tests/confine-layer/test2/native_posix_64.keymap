@@ -1,0 +1,16 @@
+#include "../behavior_keymap.dtsi"
+
+&kscan {
+    events = <
+        /* Enter and leave confining layer without activating confined layer */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+        /* Activate confined layer, manually toggle it off, then leave confining layer */
+        ZMK_MOCK_PRESS(0,0,10)
+        ZMK_MOCK_PRESS(0,1,10)
+        ZMK_MOCK_RELEASE(0,1,10)
+        ZMK_MOCK_PRESS(0,1,10)
+        ZMK_MOCK_RELEASE(0,1,10)
+        ZMK_MOCK_RELEASE(0,0,10)
+    >;
+};
