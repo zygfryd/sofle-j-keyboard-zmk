@@ -1,0 +1,16 @@
+file_format: "1"
+id: eyelash_sofle
+name: Eyelash Sofle
+url: https://github.com/zygfryd/sofle-j-keyboard-zmk
+type: shield
+requires: [pro_micro]
+features:
+  - keys
+  - display
+  - encoder
+  - underglow
+  - backlight
+  - studio
+siblings:
+  - eyelash_sofle_left
+  - eyelash_sofle_right

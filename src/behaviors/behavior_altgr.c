@@ -90,7 +90,7 @@ static int altgr_behavior_init(const struct device *dev) {
 
 static int altgr_behavior_keymap_binding_pressed(struct zmk_behavior_binding *binding,
                                                  struct zmk_behavior_binding_event event) {
-    bool ralt_pressed = zmk_hid_is_pressed(RALT);
+    bool ralt_pressed = (zmk_hid_get_explicit_mods() & MOD_RALT) != 0;
     uint32_t keycode = ralt_pressed ? binding->param2 : binding->param1;
 
     int slot = -1;

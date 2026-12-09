@@ -26,7 +26,7 @@ static int behavior_puncture_binding_pressed(struct zmk_behavior_binding *bindin
                                              struct zmk_behavior_binding_event event) {
     ARG_UNUSED(binding);
     LOG_DBG("deactivating layer %d", ((int)event.layer));
-    zmk_keymap_layer_deactivate(event.layer);
+    zmk_keymap_layer_deactivate(event.layer, true);
     return ZMK_BEHAVIOR_TRANSPARENT;
 }
 

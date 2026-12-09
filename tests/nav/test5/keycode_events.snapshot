@@ -1,11 +1,11 @@
-layer_changed: layer 1 state 1
+layer_changed: layer 1 state 1 locked 0
 keymap_binding_pressed: NAV pressing modifier 0xE2
 pressed: usage_page 0x07 keycode 0xE2 implicit_mods 0x00 explicit_mods 0x00
 pressed: usage_page 0x07 keycode 0x2B implicit_mods 0x00 explicit_mods 0x00
 released: usage_page 0x07 keycode 0x2B implicit_mods 0x00 explicit_mods 0x00
 listener: NAV releasing modifier 0xE2 before other behavior
 released: usage_page 0x07 keycode 0xE2 implicit_mods 0x00 explicit_mods 0x00
-layer_changed: layer 2 state 1
+layer_changed: layer 2 state 1 locked 0
 keymap_binding_pressed: NAV pressing modifier 0xE2
 pressed: usage_page 0x07 keycode 0xE2 implicit_mods 0x00 explicit_mods 0x00
 pressed: usage_page 0x07 keycode 0x2B implicit_mods 0x00 explicit_mods 0x00
@@ -14,5 +14,5 @@ listener: NAV releasing modifier 0xE2 before other behavior
 released: usage_page 0x07 keycode 0xE2 implicit_mods 0x00 explicit_mods 0x00
 pressed: usage_page 0x07 keycode 0x3A implicit_mods 0x00 explicit_mods 0x00
 released: usage_page 0x07 keycode 0x3A implicit_mods 0x00 explicit_mods 0x00
-layer_changed: layer 2 state 0
-layer_changed: layer 1 state 0
+layer_changed: layer 2 state 0 locked 0
+layer_changed: layer 1 state 0 locked 0

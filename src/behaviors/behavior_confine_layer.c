@@ -39,7 +39,7 @@ static int behavior_confine_layer_listener(const zmk_event_t *eh) {
             if (layer_ev->layer == config->confining_layer &&
                 zmk_keymap_layer_active(config->confined_layer)) {
                 LOG_DBG("deactivating confined layer %d", config->confined_layer);
-                zmk_keymap_layer_deactivate(config->confined_layer);
+                zmk_keymap_layer_deactivate(config->confined_layer, true);
             }
         }
     }
